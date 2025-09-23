@@ -2,7 +2,6 @@ package com.example.ganpatidarshan;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -26,13 +25,20 @@ public class MainActivity extends AppCompatActivity implements GanpatiAdapter.On
 
         setTitle("Ganpati Darshan");
 
-        List<GanpatiItem> data = buildData();
+        // ✅ Handle "Open Ganpatis in Map" button (from activity_main.xml)
+        binding.btnViewMap.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MapActivity.class);
+            startActivity(intent);
+        });
 
+        // ✅ RecyclerView setup
+        List<GanpatiItem> data = buildData();
         adapter = new GanpatiAdapter(data, this);
         binding.recycler.setLayoutManager(new GridLayoutManager(this, 2));
         binding.recycler.setAdapter(adapter);
     }
 
+    // ✅ Add Ganpati data
     private List<GanpatiItem> buildData() {
         List<GanpatiItem> list = new ArrayList<>();
 
@@ -40,21 +46,21 @@ public class MainActivity extends AppCompatActivity implements GanpatiAdapter.On
                 "Lalbaugcha Raja",
                 "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Bappa.jpg/250px-Bappa.jpg",
                 "The most famous Ganpati in Mumbai, known as the \"King of Lalbaug.\" Millions of devotees visit every year to seek blessings.",
-                "https://goo.gl/maps/9WjvhbbtGCF2"
+                "https://maps.app.goo.gl/DdpvJECzwhyK4t5B8"
         ));
 
         list.add(new GanpatiItem(
                 "Ganesh Galli (Mumbaicha Raja)",
                 "https://pbs.twimg.com/media/GWy8ZshaQAAMS4V.jpg",
                 "Established in 1928, this Ganpati is famous for its grand themes and decorations every year.",
-                "https://goo.gl/maps/zTQ2mgqp5Nv"
+                "https://maps.app.goo.gl/zAFpJMScWP1sgSkL9"
         ));
 
         list.add(new GanpatiItem(
                 "Andhericha Raja",
                 "https://imgmediagumlet.lbb.in/media/2024/09/66d80d3371a2387254769e7c_1725435187191.jpg",
                 "The \"King of Andheri,\" known for unique visarjan dates and cultural events. Unlike others, it is not visarjit on Anant Chaturdashi.",
-                "https://goo.gl/maps/NGQJ4mVcvXs"
+                "https://maps.app.goo.gl/aF4YDFtRkdX66pox6"
         ));
 
         list.add(new GanpatiItem(
